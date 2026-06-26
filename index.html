@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<link rel="icon" href="icon.png">
+<title>Update Log — Tutorials Point BD</title>
+<link rel="icon" type="image/x-icon" href="logos.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f5f4ff;--bg-card:#ffffff;--bg-card-h:#f9f8ff;
+  --border:rgba(100,80,240,0.12);--border-strong:rgba(100,80,240,0.22);
+  --text-h:#12103a;--text-b:#2d2b55;--text-m:#5c5a80;--text-s:#8886a8;
+  --accent:#5b4fff;--accent2:#7c3aed;
+  --shadow-sm:0 2px 12px rgba(91,79,255,0.08);
+  --shadow-md:0 8px 32px rgba(91,79,255,0.14);
+  --shadow-lg:0 20px 60px rgba(91,79,255,0.18);
+  --r:18px;--dur:0.3s;
+  --table-stripe:rgba(91,79,255,0.03);
+  --table-hover:rgba(91,79,255,0.06);
+}
+[data-theme="dark"]{
+  --bg:#0b0b1a;--bg-card:#13122a;--bg-card-h:#1a1938;
+  --border:rgba(130,110,255,0.14);--border-strong:rgba(130,110,255,0.28);
+  --text-h:#eeeeff;--text-b:#c8c6f0;--text-m:#8e8cb8;--text-s:#5e5c80;
+  --shadow-sm:0 2px 12px rgba(0,0,0,0.4);
+  --shadow-md:0 8px 32px rgba(0,0,0,0.5);
+  --shadow-lg:0 20px 60px rgba(0,0,0,0.6);
+  --table-stripe:rgba(130,110,255,0.04);
+  --table-hover:rgba(130,110,255,0.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text-b);min-height:100vh;transition:background var(--dur),color var(--dur);overflow-x:hidden;}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(91,79,255,0.3);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:rgba(91,79,255,0.55)}
+
+/* ════════ BACKGROUND EFFECTS ════════ */
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(91,79,255,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(91,79,255,0.045) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 80% at 50% 0%,black 0%,transparent 100%);}
+[data-theme="dark"] .grid-bg{background-image:linear-gradient(rgba(130,110,255,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(130,110,255,0.07) 1px,transparent 1px);}
+.glow-blob{position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(100px);opacity:0.18;animation:blob-drift 14s ease-in-out infinite alternate;}
+[data-theme="dark"] .glow-blob{opacity:0.12}
+.glow-1{width:600px;height:600px;background:#5b4fff;top:-200px;left:-150px}
+.glow-2{width:500px;height:500px;background:#a855f7;bottom:-100px;right:-100px;animation-delay:5s}
+.glow-3{width:350px;height:350px;background:#06b6d4;top:40%;left:55%;animation-delay:9s}
+@keyframes blob-drift{0%{transform:translate(0,0)}100%{transform:translate(30px,25px) scale(1.06)}}
+
+/* ════════ WRAPPER ════════ */
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 24px 100px}
+
+/* ════════ HEADER ════════ */
+header{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:68px;background:rgba(245,244,255,0.75);border-bottom:1px solid var(--border);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:background var(--dur),border-color var(--dur);}
+[data-theme="dark"] header{background:rgba(11,11,26,0.8)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-mark{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:15px;font-weight:900;color:#fff;letter-spacing:-0.5px;flex-shrink:0;background:linear-gradient(145deg,#5b4fff,#a855f7);box-shadow:0 4px 16px rgba(91,79,255,0.45);}
+.logo-name{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:800;color:var(--text-h);letter-spacing:-0.3px;line-height:1.1;}
+.logo-sub{font-size:0.68rem;font-weight:500;color:var(--text-s);letter-spacing:0.06em;text-transform:uppercase}
+.header-r{display:flex;align-items:center;gap:10px}
+.badge-pill{font-size:0.72rem;font-weight:600;color:var(--accent);background:rgba(91,79,255,0.1);border:1px solid rgba(91,79,255,0.2);padding:5px 13px;border-radius:99px;letter-spacing:0.02em;display:none;}
+@media(min-width:560px){.badge-pill{display:block}}
+#tog{position:relative;width:46px;height:26px;background:linear-gradient(135deg,#5b4fff,#a855f7);border:none;border-radius:99px;cursor:pointer;flex-shrink:0;transition:var(--dur);}
+#tog::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:var(--dur);box-shadow:0 1px 6px rgba(0,0,0,0.2);}
+[data-theme="dark"] #tog::after{transform:translateX(20px)}
+
+/* ════════ HERO ════════ */
+.hero{text-align:center;padding:72px 16px 40px;}
+.hero h1{font-family:'Outfit',sans-serif;font-size:clamp(2.2rem,5.5vw,3.8rem);font-weight:900;letter-spacing:-1.5px;line-height:1.1;color:var(--text-h);margin-bottom:18px;}
+.hero h1 span{background:linear-gradient(135deg,#5b4fff 0%,#a855f7 50%,#06b6d4 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero p{font-size:1.05rem;font-weight:400;line-height:1.75;color:var(--text-m);max-width:500px;margin:0 auto;}
+
+/* ════════ STAT CARDS ════════ */
+.stats-row{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:48px;justify-content:center}
+.stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:20px 28px;text-align:center;min-width:130px;flex:1;box-shadow:var(--shadow-sm);transition:transform var(--dur),box-shadow var(--dur)}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.stat-icon{font-size:1.8rem;margin-bottom:6px}
+.stat-num{font-family:'Outfit',sans-serif;font-size:1.6rem;font-weight:900;background:linear-gradient(135deg,#5b4fff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:0.72rem;font-weight:600;color:var(--text-s);margin-top:2px;text-transform:uppercase;letter-spacing:0.05em}
+
+/* ════════ TABLE CONTAINER ════════ */
+.table-container{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+  box-shadow:var(--shadow-md);
+  margin-bottom:40px;
+}
+.table-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 24px;
+  border-bottom:1px solid var(--border);
+  flex-wrap:wrap;
+  gap:12px;
+}
+.table-header-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.table-header-icon{
+  width:38px;height:38px;
+  border-radius:10px;
+  background:linear-gradient(135deg,rgba(91,79,255,0.15),rgba(168,85,247,0.1));
+  border:1px solid rgba(91,79,255,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+}
+.table-title-text{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;color:var(--text-h);letter-spacing:-0.3px}
+.table-subtitle{font-size:0.72rem;color:var(--text-s);font-weight:500}
+
+/* ════════ TABLE STYLES ════════ */
+.table-wrapper{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.update-table{width:100%;border-collapse:collapse;font-size:0.85rem;min-width:700px;}
+.update-table thead th{
+  background:linear-gradient(135deg,rgba(91,79,255,0.06),rgba(168,85,247,0.04));
+  color:var(--text-h);
+  font-weight:700;
+  font-size:0.75rem;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  padding:14px 18px;
+  text-align:left;
+  border-bottom:2px solid var(--border-strong);
+  white-space:nowrap;
+}
+.update-table tbody td{
+  padding:16px 18px;
+  border-bottom:1px solid var(--border);
+  color:var(--text-b);
+  vertical-align:middle;
+  transition:background var(--dur);
+}
+.update-table tbody tr{transition:background var(--dur)}
+.update-table tbody tr:nth-child(even){background:var(--table-stripe)}
+.update-table tbody tr:hover{background:var(--table-hover)}
+.update-table tbody tr:last-child td{border-bottom:none}
+
+/* ── Date Column ── */
+.col-date{white-space:nowrap;font-weight:600;color:var(--text-m);font-size:0.8rem;min-width:100px}
+.date-day{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;color:var(--text-h);display:block;line-height:1}
+.date-full{font-size:0.68rem;color:var(--text-s);margin-top:2px}
+
+/* ── Type Badge ── */
+.type-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 12px;border-radius:99px;
+  font-size:0.68rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.04em;
+  white-space:nowrap;
+}
+.type-feature{background:rgba(91,79,255,0.12);color:#7c3aed;border:1px solid rgba(91,79,255,0.2)}
+.type-fix{background:rgba(16,185,129,0.12);color:#059669;border:1px solid rgba(16,185,129,0.2)}
+.type-improvement{background:rgba(245,158,11,0.12);color:#d97706;border:1px solid rgba(245,158,11,0.2)}
+.type-announcement{background:rgba(59,130,246,0.12);color:#2563eb;border:1px solid rgba(59,130,246,0.2)}
+.type-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.type-feature .type-dot{background:#7c3aed}
+.type-fix .type-dot{background:#10b981}
+.type-improvement .type-dot{background:#f59e0b}
+.type-announcement .type-dot{background:#3b82f6}
+
+/* ── Title Column ── */
+.col-title{font-weight:700;color:var(--text-h);line-height:1.4}
+.col-desc{font-size:0.76rem;color:var(--text-m);line-height:1.6;max-width:350px}
+
+/* ── Status Column ── */
+.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.status-completed{background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,0.2)}
+.status-in-progress{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,0.2);animation:pulse 1.8s ease infinite}
+.status-planned{background:#8e8cb8;box-shadow:0 0 0 3px rgba(142,140,184,0.2)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+/* ════════ HOW TO UPDATE SECTION ════════ */
+.update-guide{
+  background:var(--bg-card);
+  border:2px dashed var(--border-strong);
+  border-radius:var(--r);
+  padding:28px 32px;
+  box-shadow:var(--shadow-sm);
+  margin-top:40px;
+}
+.guide-title{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;color:var(--text-h);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.guide-steps{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.guide-step{display:flex;align-items:flex-start;gap:12px;font-size:0.82rem;color:var(--text-m);line-height:1.6}
+.guide-num{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#5b4fff,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:800;flex-shrink:0}
+.guide-step code{background:rgba(91,79,255,0.1);padding:2px 8px;border-radius:5px;font-size:0.78rem;color:var(--accent);font-weight:600}
+
+/* ════════ ANIMATIONS ════════ */
+.anim{opacity:0;transform:translateY(22px);transition:opacity 0.55s ease,transform 0.55s ease}
+.anim.visible{opacity:1;transform:none}
+
+/* ════════ RESPONSIVE ════════ */
+@media(max-width:768px){
+  .table-header{padding:16px}
+  .update-table thead th,.update-table tbody td{padding:12px 10px;font-size:0.72rem}
+  .type-badge{font-size:0.62rem;padding:4px 8px}
+}
+@media(max-width:580px){
+  header{padding:0 18px}
+  .logo-name{font-size:0.92rem}
+  .hero{padding:40px 0 28px}
+  .wrap{padding:0 16px 80px}
+  .stats-row{flex-direction:column}
+  .stat-card{min-width:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- ════════ BACKGROUND ════════ -->
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="glow-blob glow-1" aria-hidden="true"></div>
+<div class="glow-blob glow-2" aria-hidden="true"></div>
+<div class="glow-blob glow-3" aria-hidden="true"></div>
+
+<!-- ════════ HEADER ════════ -->
+<header>
+  <a href="#" class="logo">
+    <div class="logo-mark">TP</div>
+    <div>
+      <div class="logo-name">Tutorials Point BD</div>
+      <div class="logo-sub">Update Log</div>
+    </div>
+  </a>
+  <div class="header-r">
+    <span class="badge-pill">📋 Changelog</span>
+    <button id="tog" aria-label="Toggle dark/light mode" title="Toggle dark/light mode"></button>
+  </div>
+</header>
+
+<!-- ════════ MAIN CONTENT ════════ -->
+<div class="wrap">
+  
+  <!-- HERO -->
+  <div class="hero anim">
+    <h1>Website <span>Update Log</span></h1>
+    <p>Track every change, improvement, and feature added to our platform. We keep this log updated so you never miss what's new.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row anim">
+    <div class="stat-card">
+      <div class="stat-icon">📋</div>
+      <div class="stat-num">12</div>
+      <div class="stat-label">Total Updates</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">✨</div>
+      <div class="stat-num">4</div>
+      <div class="stat-label">New Features</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🐛</div>
+      <div class="stat-num">3</div>
+      <div class="stat-label">Bug Fixes</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-num">3</div>
+      <div class="stat-label">Improvements</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📅</div>
+      <div class="stat-num">Jun 2026</div>
+      <div class="stat-label">Last Updated</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- 📋 UPDATE TABLE — EDIT HERE       -->
+  <!-- ═══════════════════════════════════ -->
+  <div class="table-container anim">
+    <div class="table-header">
+      <div class="table-header-title">
+        <div class="table-header-icon">📋</div>
+        <div>
+          <div class="table-title-text">Update History</div>
+          <div class="table-subtitle">All changes and improvements to Tutorials Point BD</div>
+        </div>
+      </div>
+    </div>
+    <div class="table-wrapper">
+      <table class="update-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Update Title</th>
+            <th>Description</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- 
+          ╔══════════════════════════════════════════╗
+          ║  প্রতিটি <tr> একটি আপডেট রো            ║
+          ║  নতুন আপডেট যোগ করতে নিচের নমুনা      ║
+          ║  অনুসরণ করে <tr> কপি-পেস্ট করুন       ║
+          ╚══════════════════════════════════════════╝
+          
+          TYPE ক্লাসসমূহ:
+          - type-feature     (নতুন ফিচার)
+          - type-fix         (বাগ ফিক্স)
+          - type-improvement (উন্নতি)
+          - type-announcement (ঘোষণা)
+          
+          STATUS ক্লাসসমূহ:
+          - status-completed    (সম্পন্ন)
+          - status-in-progress  (চলমান)
+          - status-planned      (পরিকল্পিত)
+          -->
+
+          <!-- Update 1 -->
+          <tr>
+            <td class="col-date">
+              <span class="date-day">25</span>
+              <span class="date-full">Jun 2026</span>
+            </td>
+            <td>
+              <span class="type-badge type-feature">
+                <span class="type-dot"></span> Feature
+              </span>
+            </td>
+            <td class="col-title">New Course: Advanced Python Programming</td>
+            <td class="col-desc">Launched comprehensive Advanced Python course with 15+ hours of video, 5 projects, and certification.</td>
+            <td>
+              <span class="status-dot status-completed"></span> Completed
+            </td>
+          </tr>
+
+          <!-- Update 2 -->
+          <tr>
+            <td class="col-date">
+              <span class="date-day">20</span>
+              <span class="date-full">Jun 2026</span>
+            </td>
+            <td>
+              <span class="type-badge type-improvement">
+                <span class="type-dot"></span> Improvement
+              </span>
+            </td>
+            <td class="col-title">Website Performance Optimization</td>
+            <td class="col-desc">Page load time reduced by 45%. Implemented lazy loading, CDN, and database query optimization.</td>
+            <td>
+              <span class="status-dot status-completed"></span> Completed
+            </td>
+          </tr>
+
+          <!-- Update 3 -->
+          <tr>
+            <td class="col-date">
+              <span class="date-day">18</span>
+              <span class="date-full">Jun 2026</span>
+            </td>
+            <td>
+              <span class="type-badge type-fix">
+                <span class="type-dot"></span> Bug Fix
+              </span>
+            </td>
+            <td class="col-title">Fixed Login & Payment Gateway Issues</td>
+            <td class="col-desc">Resolved SSO redirect loop, bKash payment timeout, and session expiration on mobile devices.</td>
+            <td>
+              <span class="status-dot status-completed"></span> Completed
+            </td>
+          </tr>
+
+          <!-- Update 4 -->
+          <tr>
+            <td class="col-date">
+              <span class="date-day">15</span>
+              <span class="date-full">Jun 2026</span>
+            </td>
+            <td>
+              <span class="type-badge type-feature">
+                <span class="type-dot"></span> Feature
+              </span>
+            </td>
+            <td class="col-title">Dark Mode Now Available</td>
+            <td class="col-desc">Full dark mode support across entire platform with auto system preference detection.</td>
+            <td>
+              <span class="status-dot status-completed"></span> Completed
+            </td>
+          </tr>
+
+          <!-- Update 5 -->
+          <tr>
+            <td class="col-date">
+              <span class="date-day">12</span>
+              <span class="date-full">Jun 2026</span>
+            </td>
+            <td>
+              <span class="type-badge type-announcement">
+                <span class="type-dot"></span> Announcement
+              </span>
+            </td>
+            <td class="col-title">Summer Sale 2026 — 50% Off</td>
+            <td class="col-desc">Biggest sale of the year! 50% off all courses with code SUMMER50. Valid until July 15, 2026.</td>
+            <td>
+              <span class="status-dot status-in-progress"></span> Ongoing
+            </td>
+          </tr>
+
+          <!-- Update 6 -->
+          <tr>
+            <td class="col-date">
+              <span class="date-day">08</span>
+              <span class="date-full">Jun 2026</span>
+            </td>
+            <td>
+              <span class="type-badge type-improvement">
+                <span class="type-dot"></span> Improvement
+              </span>
+            </td>
+            <td class="col-title">Enhanced Mobile Learning Experience</td>
+            <td class="col-desc">Redesigned mobile interface with new bottom nav, improved video controls, and offline download.</td>
+            <td>
+              <span class="status-dot status-completed"></span> Completed
+            </td>
+          </tr>
+
+          <!-- Update 7 -->
+          <tr>
+            <td class="col-date">
+              <span class="date-day">05</span>
+              <span class="date-full">Jun 2026</span>
+            </td>
+            <td>
+              <span class="type-badge type-fix">
+                <span class="type-dot"></span> Bug Fix
+              </span>
+            </td>
+            <td class="col-title">Bug Fixes & Stability Improvements</td>
+            <td class="col-desc">Fixed progress tracking sync, notification delay, certificate generation, and search accuracy issues.</td>
+            <td>
+              <span class="status-dot status-completed"></span> Completed
+            </td>
+          </tr>
+
+          <!-- Update 8 -->
+          <tr>
+            <td class="col-date">
+              <span class="date-day">01</span>
+              <span class="date-full">Jun 2026</span>
+            </td>
+            <td>
+              <span class="type-badge type-feature">
+                <span class="type-dot"></span> Feature
+              </span>
+            </td>
+            <td class="col-title">Live Class Integration with Zoom</td>
+            <td class="col-desc">One-click Zoom join from dashboard, auto attendance tracking, and class recording auto-save.</td>
+            <td>
+              <span class="status-dot status-completed"></span> Completed
+            </td>
+          </tr>
+
+          <!-- Update 9 -->
+          <tr>
+            <td class="col-date">
+              <span class="date-day">28</span>
+              <span class="date-full">May 2026</span>
+            </td>
+            <td>
+              <span class="type-badge type-announcement">
+                <span class="type-dot"></span> Announcement
+              </span>
+            </td>
+            <td class="col-title">New WhatsApp Community Launch</td>
+            <td class="col-desc">Official WhatsApp community for 24/7 support, daily challenges, job alerts, and instructor access.</td>
+            <td>
+              <span class="status-dot status-completed"></span> Completed
+            </td>
+          </tr>
+
+          <!-- Update 10 -->
+          <tr>
+            <td class="col-date">
+              <span class="date-day">25</span>
+              <span class="date-full">May 2026</span>
+            </td>
+            <td>
+              <span class="type-badge type-improvement">
+                <span class="type-dot"></span> Improvement
+              </span>
+            </td>
+            <td class="col-title">Course Progress Dashboard Redesign</td>
+            <td class="col-desc">Visual progress bars, module completion %, estimated time remaining, and achievement badges.</td>
+            <td>
+              <span class="status-dot status-completed"></span> Completed
+            </td>
+          </tr>
+
+          <!-- Update 11 -->
+          <tr>
+            <td class="col-date">
+              <span class="date-day">20</span>
+              <span class="date-full">May 2026</span>
+            </td>
+            <td>
+              <span class="type-badge type-feature">
+                <span class="type-dot"></span> Feature
+              </span>
+            </td>
+            <td class="col-title">Quiz & Assessment Engine</td>
+            <td class="col-desc">Interactive quizzes at end of each module with instant feedback, analytics, and retake options.</td>
+            <td>
+              <span class="status-dot status-completed"></span> Completed
+            </td>
+          </tr>
+
+          <!-- Update 12 -->
+          <tr>
+            <td class="col-date">
+              <span class="date-day">15</span>
+              <span class="date-full">May 2026</span>
+            </td>
+            <td>
+              <span class="type-badge type-fix">
+                <span class="type-dot"></span> Bug Fix
+              </span>
+            </td>
+            <td class="col-title">Critical Security Patch</td>
+            <td class="col-desc">Updated SSL, patched XSS vulnerability, enhanced password encryption, and added 2FA.</td>
+            <td>
+              <span class="status-dot status-completed"></span> Completed
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- ═══════════════════════════════════ -->
+  <!-- END OF UPDATE TABLE              -->
+  <!-- ═══════════════════════════════════ -->
+
+  
+
+
+</div>
+
+<!-- ════════ SCRIPTS ════════ -->
+<script>
+// ── Theme Toggle ──
+(function(){
+  var html = document.documentElement;
+  var tog = document.getElementById('tog');
+  var saved = localStorage.getItem('tp-theme');
+  
+  // Apply saved theme
+  if (saved === 'light' || saved === 'dark') {
+    html.setAttribute('data-theme', saved);
+  }
+  
+  // Toggle on click
+  tog.addEventListener('click', function(){
+    var current = html.getAttribute('data-theme');
+    var next = (current === 'dark') ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('tp-theme', next);
+  });
+})();
+
+// ── Scroll Animations ──
+(function(){
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+  
+  document.querySelectorAll('.anim').forEach(function(el){
+    observer.observe(el);
+  });
+})();
+</script>
+
+</body>
+</html>
